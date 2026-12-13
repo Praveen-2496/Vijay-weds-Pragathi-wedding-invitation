@@ -1,114 +1,292 @@
-const intro = document.getElementById('intro');
-const doorButton = document.getElementById('openIntro');
-const skipButton = document.getElementById('skipIntro');
-const blessingText = document.getElementById('blessingText');
-const scrollButton = document.getElementById('scrollFromBlessing');
-let doorOpened = false;
-let invitationEntered = false;
+ :root {
+  --ivory:#FAF4EA; --terracotta:#6B2D26; --gold:#E5A93B; --espresso:#3A261D;
+  --muted:#8B7463; --line:rgba(107,45,38,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--ivory);color:var(--espresso);font-family:"Cormorant Garamond",Georgia,serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.intro{position:fixed;inset:0;z-index:50;background:#170e09;display:grid;place-items:center;overflow:hidden;transition:opacity .9s ease,visibility .9s}
+.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-video{position:absolute;width:100%;height:100%;object-fit:contain;background:#170e09;filter:none}
+.intro-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,10,5,.78),rgba(20,10,5,.12) 55%,rgba(20,10,5,.35))}
+.intro-petal-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}.intro-petal{position:absolute;top:105%;width:10px;height:16px;border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#b51f2b,#e5a93b);opacity:0;animation:petalRise var(--dur,4s) ease-out forwards;filter:drop-shadow(0 2px 3px #6b2d2640)}@keyframes petalRise{0%{transform:translate3d(0,0,0) rotate(0deg) scale(.5);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--drift,30px),-120vh,0) rotate(620deg) scale(1.1);opacity:0}}
+.intro-copy{position:relative;z-index:2;color:#fff2d9;text-align:center;padding:25px;width:min(92%,520px);text-shadow:0 2px 18px #160b05}
+.eyebrow,.chapter,.event-label,.person-label{font-family:Arial,sans-serif;letter-spacing:.2em;font-size:10px}
+.intro-copy h1{font-family:"Noto Serif Kannada",serif;font-size:clamp(25px,7vw,38px);font-weight:500;margin:22px 0 10px}
+.mantra-small{font-size:16px;line-height:1.8}
+.open-intro,.solid-button{border:1px solid var(--gold);background:var(--gold);color:var(--espresso);padding:15px 25px;letter-spacing:.15em;font:11px Arial,sans-serif;cursor:pointer;margin-top:18px}
+.open-intro span{padding-left:10px}
+.skip-intro{display:block;margin:15px auto 0;border:0;background:transparent;color:#f7e8d0;text-decoration:underline;font:11px Arial,sans-serif;cursor:pointer}
+.site-header{height:66px;position:sticky;top:0;z-index:20;background:rgba(250,244,234,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,18px);border-bottom:1px solid var(--line)}
+.monogram{font-size:22px;letter-spacing:.08em;color:var(--terracotta)}.monogram i{font-family:"Great Vibes";color:var(--gold);font-size:23px}
+.site-header nav{display:flex;gap:clamp(10px,3vw,34px)}.site-header nav a{font:9px Arial,sans-serif;letter-spacing:.1em;color:var(--terracotta)}
+.lang-toggle{border:1px solid var(--terracotta);border-radius:30px;padding:8px 12px;background:transparent;color:var(--terracotta);font-size:12px}
+.section-shell,.paper-section{position:relative;overflow:hidden}
+.hero{min-height:calc(100svh - 66px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 22px;background:linear-gradient(rgba(250,244,234,.42),rgba(250,244,234,.76)),url("assets/temple-pond-hero.png") center/cover}
+.hero:before,.hero:after{content:"";position:absolute;inset:14px;border:1px solid rgba(107,45,38,.24);pointer-events:none}
+.hero:after{inset:20px}
+.top-garland,.bottom-garland{position:absolute;color:var(--terracotta);letter-spacing:.3em;font-size:20px;opacity:.72}
+.top-garland{top:22px}.bottom-garland{bottom:20px}
+.hero-leaf{position:absolute;font-size:120px;color:#536a42;opacity:.45;top:42%;transform:rotate(-35deg)}
+.leaf-left{left:-20px}.leaf-right{right:-20px;transform:scaleX(-1) rotate(-35deg)}
+.hero .eyebrow{color:var(--terracotta);margin:0 0 22px}
+.lotus{font-size:35px;color:var(--gold);margin:0 0 12px}
+.script-line{font-family:"Great Vibes",cursive;font-size:29px;color:var(--terracotta);margin:0 0 8px}
+.hero h1{font-size:clamp(43px,11vw,76px);font-weight:400;line-height:.9;margin:12px 0;color:var(--terracotta)}
+.hero h1 span{display:block}.hero h1 em{display:block;font-family:"Great Vibes";font-size:.68em;color:var(--gold);font-weight:400;margin:9px}
+.tagline{font-size:19px;font-style:italic;letter-spacing:.04em;margin:22px 0 35px}
+.date-lockup{display:flex;align-items:center;gap:13px;color:var(--terracotta)}
+.date-lockup span{font-size:40px}.date-lockup i{color:var(--gold)}.date-lockup small{font:9px/1.4 Arial,sans-serif;letter-spacing:.15em;text-align:left}
+.text-link{font:9px Arial,sans-serif;letter-spacing:.2em;color:var(--terracotta);margin-top:42px}
+.paper-section{padding:82px 22px;text-align:center}
+.blessing{background:#f6eddf;background-image:radial-gradient(rgba(107,45,38,.06) .7px,transparent .7px);background-size:8px 8px}
+.chapter{color:var(--terracotta);margin:0 0 22px}
+.ganesha-art{width:148px;height:148px;border:1px solid var(--gold);border-radius:50%;display:grid;place-content:center;margin:0 auto 25px;color:var(--terracotta);font-size:56px;line-height:1.2;background:rgba(255,255,255,.34);box-shadow:0 0 0 8px rgba(229,169,59,.08)}
+.ganesha-art span{font:11px "Noto Serif Kannada",serif}
+.kannada-mantra{font:14px/2 "Noto Serif Kannada",serif;color:var(--terracotta);margin:18px auto;max-width:540px}
+.ornament{color:var(--gold);letter-spacing:.4em;margin:22px 0}
+.blessing-note,.intro-text{font-size:18px;font-style:italic;color:var(--muted)}
+.section-heading h2,.rsvp h2{font-size:clamp(37px,9vw,58px);font-weight:400;line-height:.98;color:var(--terracotta);margin:0}
+.section-heading h2 em,.rsvp h2 em{font-family:"Great Vibes";font-size:1.12em;color:var(--gold);font-weight:400}
+.person-card{max-width:720px;margin:58px auto 0}
+.person-label{color:var(--gold);margin-bottom:5px}
+.person-card h3{font-family:"Great Vibes";font-size:clamp(46px,12vw,65px);font-weight:400;color:var(--terracotta);margin:4px 0}
+.parents{font-size:17px;font-style:italic;color:var(--muted);margin:0 auto 24px}
+.photo-strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.photo-placeholder{flex:0 0 72%;max-width:290px;aspect-ratio:4/5;scroll-snap-align:center;background:linear-gradient(145deg,#e9d9c3,#f9f1e6 48%,#d7b99a);border:7px solid #fffaf2;box-shadow:0 8px 24px rgba(58,38,29,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--terracotta);transform:rotate(-1deg)}
+.photo-placeholder:nth-child(2){transform:rotate(1deg);background:linear-gradient(145deg,#ddc8b3,#f7eee1 48%,#cda68b)}
+.photo-placeholder span{font:10px Arial,sans-serif;letter-spacing:.16em}.photo-placeholder small{font-size:14px;font-style:italic;margin-top:8px}
+.swipe-hint{font:9px Arial,sans-serif;letter-spacing:.18em;color:var(--muted)}
+.couple{position:relative;isolation:isolate;overflow:hidden}.temple-water-scene{height:220px;margin:-82px -22px 48px;background:linear-gradient(180deg,rgba(250,244,234,.05),rgba(250,244,234,.38)),url("assets/temple-pond-couple.png") center 58%/cover;position:relative;box-shadow:0 14px 28px rgba(58,38,29,.12)}.temple-water-scene:after{content:"";position:absolute;inset:10px;border:1px solid rgba(229,169,59,.7)}.temple-water-scene span{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#fff4dc;text-shadow:0 2px 8px #3a261d;font-size:25px}
+.person-card[data-reveal]{opacity:0;transform:translateY(42px) scale(.98);transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.75,.2,1)}.person-card[data-reveal].visible{opacity:1;transform:translateY(0) scale(1)}.photo-placeholder{transition:transform .45s ease,box-shadow .45s ease}.photo-placeholder:active{transform:scale(.96) rotate(0);box-shadow:0 18px 32px rgba(58,38,29,.2)}.photo-strip{scroll-behavior:smooth;perspective:900px}.photo-placeholder:nth-child(odd){transform:rotateY(5deg) rotate(-1deg)}.photo-placeholder:nth-child(even){transform:rotateY(-5deg) rotate(1deg)}.photo-placeholder:hover{transform:translateY(-7px) rotateY(0) scale(1.025);box-shadow:0 18px 34px rgba(58,38,29,.2)}
+.couple-divider{font-size:28px;color:var(--gold);margin:45px 0 0}
+.quote-mark{font-size:80px;color:rgba(229,169,59,.45);line-height:.7;margin-top:55px}
+.quote{font-family:"Great Vibes";font-size:37px;color:var(--terracotta);margin:0}
+.banner{min-height:300px;margin:-82px -22px 55px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff8ed;background-position:center;background-size:cover;position:relative}
+.banner:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(42,24,15,.35),rgba(42,24,15,.55))}
+.banner>*{position:relative}.banner .chapter{color:#f8dca4}.banner h2{font-size:57px;font-weight:400;margin:0}.banner p:last-child{font-style:italic;font-size:18px}
+.banner-engagement{background-image:linear-gradient(120deg,rgba(83,43,29,.25),rgba(83,43,29,.35)),url("assets/engagement-banner.jpg")}
+.banner-wedding{background-image:linear-gradient(120deg,rgba(83,43,29,.25),rgba(83,43,29,.35)),url("assets/wedding-banner.jpg")}
+.event-card{max-width:460px;margin:auto;border:1px solid var(--gold);padding:34px 20px;background:rgba(255,255,255,.35);position:relative}
+.event-number{position:absolute;top:12px;right:17px;color:rgba(229,169,59,.5);font-size:38px}
+.event-label{color:var(--terracotta)}.event-card h3{font-family:"Great Vibes";font-size:38px;font-weight:400;color:var(--terracotta);margin:10px}
+.event-date{font-size:39px;color:var(--terracotta)}.event-date small{font:9px Arial,sans-serif;letter-spacing:.16em;display:inline-block}
+.event-time{font-size:21px;color:var(--gold);margin:4px}
+.event-place{font-size:18px;line-height:1.5}
+.outline-button,.map-link{display:inline-block;border:1px solid var(--terracotta);padding:13px 17px;color:var(--terracotta);font:9px Arial,sans-serif;letter-spacing:.12em;margin-top:14px}
+.wedding-date{padding:5px 0 40px}.wedding-date h2{font-size:clamp(38px,10vw,58px);font-weight:400;color:var(--terracotta);margin:10px}
+.wedding-date h2 span{font-family:"Great Vibes";color:var(--gold)}
+.ceremony-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:auto}
+.ceremony{padding:25px 12px;border:1px solid var(--line);background:rgba(255,255,255,.32)}
+.mini-icon{font-size:28px;color:var(--gold)}.ceremony h3{font-size:29px;font-weight:500;color:var(--terracotta);margin:10px 0}
+.ceremony p{font-size:16px;line-height:1.4}.ceremony small{color:var(--muted)}
+.map-link{padding:10px 8px;font-size:8px}
+.rsvp{background:#f5ecdf}
+.botanical{font-size:100px;color:rgba(107,45,38,.25);line-height:1;margin:0 0 15px}
+.rsvp-copy{font-size:18px;max-width:420px;margin:25px auto;color:var(--muted);font-style:italic}
+.solid-button{display:inline-block;margin:8px auto 25px;padding:16px 32px}
+.map-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.map-buttons .outline-button{margin:0}
+.closing{margin:85px auto 0}.closing p{font-style:italic;color:var(--muted);font-size:18px}
+.closing h2{font-size:clamp(31px,8vw,48px);font-weight:400;margin:10px;color:var(--terracotta)}
+.closing h2 i{font-family:"Great Vibes";color:var(--gold)}
+.closing-date{font:9px Arial,sans-serif!important;letter-spacing:.2em}
+footer{text-align:center;padding:20px;background:var(--terracotta);color:#f7e9d4;font:9px Arial,sans-serif;letter-spacing:.2em}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease-out,transform .7s ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.person-card[data-reveal].visible{opacity:1;transform:translateY(0) scale(1)}
+.section-shell,.paper-section{animation:softAppear .9s ease both}@keyframes softAppear{from{filter:blur(3px)}to{filter:blur(0)}}
+.event-card,.ceremony{transition:transform .55s ease,box-shadow .55s ease}.event-card:hover,.ceremony:hover{transform:translateY(-7px);box-shadow:0 16px 35px rgba(58,38,29,.12)}
+@media(prefers-reduced-motion:reduce){.intro-petal,.section-shell,.paper-section{animation:none}.person-card[data-reveal]{opacity:1;transform:none;transition:none}}
+@media(min-width:760px){
+  .hero{min-height:calc(100vh - 66px)}
+  .photo-placeholder{flex-basis:42%}
+  .paper-section{padding-left:max(8vw,30px);padding-right:max(8vw,30px)}
+  .banner{margin-left:calc(-1 * max(8vw,30px));margin-right:calc(-1 * max(8vw,30px))}
+}
+@media(max-width:520px){
+  .site-header{padding:0 13px}.site-header nav{gap:9px}.site-header nav a{font-size:7px;letter-spacing:.06em}
+  .monogram{font-size:18px}.lang-toggle{font-size:10px;padding:7px 9px}
+  .hero{padding:70px 18px}.hero-leaf{font-size:90px}
+  .paper-section{padding:68px 18px}
+  .banner{margin:-68px -18px 40px;min-height:260px}.temple-water-scene{margin:-68px -18px 40px;height:190px}
+  .ceremony-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;transform:none}.intro{transition:none}}
 
-function createPetals(count = 54) {
-  const layer = document.getElementById('introPetals');
-  if (!layer) return;
-  for (let i = 0; i < count; i++) {
-    const petal = document.createElement('i');
-    petal.className = 'intro-petal';
-    petal.style.left = `${Math.random() * 100}%`;
-    petal.style.setProperty('--dur', `${3.8 + Math.random() * 3.2}s`);
-    petal.style.setProperty('--drift', `${-100 + Math.random() * 200}px`);
-    petal.style.animationDelay = `${Math.random() * .7}s`;
-    layer.appendChild(petal);
-    window.setTimeout(() => petal.remove(), 7600);
-  }
+
+/* CINEMATIC IVORY PALACE EDITION — layered image sequence */
+.intro{background:#24150f}
+.intro-palace{position:absolute;inset:0;background:url("assets/door-opening.webp") center 52%/cover no-repeat;transform:scale(1.015);transition:transform 2.2s cubic-bezier(.2,.75,.15,1),filter 1.4s ease;}
+.intro:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(35,18,10,.62),rgba(35,18,10,.06) 55%,rgba(35,18,10,.24));}
+.intro-shade{z-index:1;background:radial-gradient(ellipse at 50% 53%,transparent 15%,rgba(27,14,8,.23) 100%)}
+.intro-copy{z-index:4;align-self:end;margin-bottom:clamp(28px,8vh,80px);}
+.intro-copy .eyebrow{color:#f4d18b;text-shadow:0 2px 12px #1d0e07}
+.intro-copy h1{color:#fff1d7;text-shadow:0 2px 20px #1d0e07}
+.intro-copy .mantra-small{color:#fff0d5;font-size:clamp(12px,3.3vw,17px);text-shadow:0 2px 12px #1d0e07}
+.open-intro{border-radius:999px;background:#e5a93b;border-color:#f8d88f;box-shadow:0 0 0 6px #e5a93b22,0 8px 28px #170b0780;}
+.intro.opening .intro-palace{transform:scale(1.22);filter:brightness(1.65) saturate(1.15)}
+.intro.opening .intro-light{opacity:1}
+.intro-light{position:absolute;inset:-30%;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,231,174,.96),rgba(255,194,91,.45) 22%,transparent 62%);transition:opacity .8s ease}
+.hero{background:linear-gradient(180deg,rgba(250,244,234,.42),rgba(250,244,234,.84)),url("assets/chapter-one-reference.webp") center 56%/cover;}
+.blessing{background:linear-gradient(rgba(250,244,234,.76),rgba(250,244,234,.88)),url("assets/ivory-floral-arch.webp") center/cover;}
+.couple{background:linear-gradient(rgba(250,244,234,.82),rgba(250,244,234,.91)),url("assets/palace-pond-courtyard.webp") center/cover fixed;}
+.temple-water-scene{background:linear-gradient(180deg,rgba(58,38,29,.02),rgba(58,38,29,.08)),url("assets/palace-pond-courtyard.webp") center 58%/cover;}
+.celebrations{background:linear-gradient(rgba(250,244,234,.84),rgba(250,244,234,.92)),url("assets/ivory-petal-paper.webp") center/cover;}
+.banner-engagement{background-image:linear-gradient(120deg,rgba(58,38,29,.2),rgba(58,38,29,.5)),url("assets/royal-palace-dinner.webp");}
+.wedding{background:linear-gradient(rgba(250,244,234,.83),rgba(250,244,234,.9)),url("assets/wedding-mandap.webp") center/cover;}
+.banner-wedding{background-image:linear-gradient(120deg,rgba(58,38,29,.18),rgba(58,38,29,.5)),url("assets/wedding-mandap.webp");}
+.rsvp{background:linear-gradient(rgba(250,244,234,.82),rgba(250,244,234,.91)),url("assets/ivory-petal-paper.webp") center/cover;}
+/* Distinct chapter entrances, sharing one warm palette and easing curve */
+.blessing.reveal{transform:translateY(34px) scale(.985);transition:opacity .9s ease-out,transform 1.05s cubic-bezier(.2,.75,.2,1)}
+.couple.reveal{transform:translateX(-24px);transition:opacity .9s ease-out,transform 1s cubic-bezier(.2,.75,.2,1)}
+.celebrations.reveal{transform:translateY(38px) scale(.975);transition:opacity .85s ease-out,transform 1.1s cubic-bezier(.2,.75,.2,1)}
+.wedding.reveal{transform:translateX(24px);transition:opacity .9s ease-out,transform 1s cubic-bezier(.2,.75,.2,1)}
+.rsvp.reveal{transform:translateY(26px) scale(.99);transition:opacity 1s ease-out,transform 1.1s cubic-bezier(.2,.75,.2,1)}
+.reveal.visible{transform:translate(0,0) scale(1)}
+.banner{background-position:center 48%;}
+@media(max-width:600px){.intro-palace{background-position:center center}.hero{background-position:center 58%}.couple{background-attachment:scroll}.banner{min-height:255px}.temple-water-scene{height:230px}}
+@media(prefers-reduced-motion:reduce){.intro-palace,.intro-light,.blessing.reveal,.couple.reveal,.celebrations.reveal,.wedding.reveal,.rsvp.reveal{transition:none}}
+
+
+/* VERSION 5 — tactile palace door, sacred Ganapathi reveal, then scroll-led invitation */
+body{overflow-x:hidden}
+.intro{position:fixed;inset:0;z-index:60;background:#1d120c;display:block;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
+.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.door-screen,.ganapathi-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.door-screen{z-index:2;opacity:1;visibility:visible;transition:opacity 1s ease,visibility 1s ease}
+.door-art{position:absolute;inset:0;background:url("assets/door-opening.webp") center 52%/cover no-repeat;transform:scale(1.015);transition:transform 2.1s cubic-bezier(.2,.75,.15,1),filter 1.5s ease}
+.door-vignette{position:absolute;inset:0;background:linear-gradient(0deg,rgba(35,18,10,.72),rgba(35,18,10,.05) 48%,rgba(35,18,10,.24))}
+.door-copy{position:absolute;z-index:2;bottom:clamp(42px,9vh,92px);text-align:center;width:100%;padding:20px;color:#fff1d7}
+.door-copy .eyebrow{color:#f4d18b;letter-spacing:.24em;text-shadow:0 2px 12px #1d0e07}
+.open-intro{border-radius:999px;background:#e5a93b;border:1px solid #f8d88f;color:#3a261d;box-shadow:0 0 0 7px #e5a93b24,0 10px 32px #170b0780;padding:17px 29px;letter-spacing:.19em;animation:doorPulse 2.6s ease-in-out infinite}
+@keyframes doorPulse{0%,100%{box-shadow:0 0 0 5px #e5a93b20,0 10px 30px #170b0780}50%{box-shadow:0 0 0 12px #e5a93b12,0 10px 36px #170b0780}}
+.intro.door-opening .door-art{transform:scale(1.16);filter:brightness(1.65) saturate(1.15)}
+.intro.door-opening .door-copy{opacity:0;transition:opacity .45s ease}
+.ganapathi-screen{z-index:1;opacity:0;visibility:hidden;transform:scale(1.035);transition:opacity 1.1s ease,visibility 1.1s ease,transform 2.4s cubic-bezier(.2,.75,.15,1);background:#f8ecda}
+.ganapathi-image{position:absolute;inset:0;background:url("assets/ganapathi-reveal.jpg") center 48%/cover no-repeat;transform:scale(1.06);animation:ganapathiBreath 14s ease-in-out infinite alternate;filter:saturate(.96)}
+@keyframes ganapathiBreath{from{transform:scale(1.045)}to{transform:scale(1.12)}}
+.ganapathi-softveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,244,234,.94) 4%,rgba(250,244,234,.88) 25%,rgba(250,244,234,.04) 48%,rgba(58,38,29,.16) 100%)}
+.ganapathi-softveil:after{content:"";position:absolute;left:5%;right:5%;top:6%;height:30%;border:1px solid rgba(139,91,35,.25);border-radius:48% 48% 8px 8px}
+.ganapathi-aura{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 58%,rgba(255,222,150,.35),transparent 48%);animation:auraGlow 4.8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes auraGlow{from{opacity:.45;transform:scale(.96)}to{opacity:1;transform:scale(1.05)}}
+.blessing-text{position:absolute;z-index:3;top:7%;left:5%;right:5%;text-align:center;color:#63391e;text-shadow:0 1px 12px rgba(255,249,235,.9);opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
+.blessing-text.show{opacity:1;transform:translateY(0)}
+.ganapathi-invocation{font:clamp(20px,5vw,31px)/1.6 "Noto Serif Kannada",serif;margin:0 0 7px;letter-spacing:.04em}
+.ganapathi-shloka{font:clamp(14px,3.5vw,19px)/1.9 "Noto Serif Kannada",serif;margin:0 auto;max-width:620px}
+.blessing-ornament{color:#a66c25;font-size:21px;margin-top:8px;letter-spacing:.2em}
+.scroll-from-blessing{position:absolute;z-index:4;bottom:7%;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;border:1px solid rgba(107,45,38,.5);border-radius:999px;background:rgba(250,244,234,.86);color:#6b2d26;padding:13px 20px;font:9px Arial,sans-serif;letter-spacing:.16em;white-space:nowrap;transition:opacity .9s ease,transform .9s ease}
+.scroll-from-blessing.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.scroll-from-blessing span{font-size:15px;margin-left:9px}
+.skip-intro{position:absolute;z-index:4;bottom:2%;left:50%;transform:translateX(-50%);border:0;background:transparent;color:#fff8e9;text-decoration:underline;font:9px Arial,sans-serif;letter-spacing:.16em;padding:10px}
+.intro.ganesha-revealed .door-screen{opacity:0;visibility:hidden;pointer-events:none}
+.intro.ganesha-revealed .ganapathi-screen{opacity:1;visibility:visible;transform:scale(1)}
+.intro.ganesha-revealed .skip-intro{color:#70482a}
+.intro-petal-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.intro-petal{position:absolute;top:105%;width:11px;height:17px;border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#a51f2b,#e5a93b);opacity:0;animation:petalRise var(--dur,4s) ease-out forwards;filter:drop-shadow(0 2px 3px #6b2d2640)}
+@keyframes petalRise{0%{transform:translate3d(0,0,0) rotate(0) scale(.5);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--drift,30px),-120vh,0) rotate(620deg) scale(1.1);opacity:0}}
+.greeting-heading{max-width:800px;margin:0 auto}
+.greeting-couple-names{font-size:clamp(42px,10vw,70px);font-weight:400;line-height:.92;color:var(--terracotta);margin:28px 0 12px}
+.greeting-couple-names span{display:block}
+.greeting-couple-names em{display:block;font:clamp(34px,8vw,48px) "Great Vibes",cursive;color:var(--gold);margin:5px 0}
+.greeting-family-line{font:clamp(14px,3.4vw,18px)/1.9 "Noto Serif Kannada",serif;color:#80644f;margin:20px auto}
+.greeting-family-line span{font-family:"Great Vibes";font-size:28px;color:var(--gold)}
+.greeting-date{display:flex;justify-content:center;align-items:center;gap:14px;margin:24px auto 8px;color:var(--terracotta)}
+.greeting-date strong{font-size:clamp(32px,8vw,48px);font-weight:400;letter-spacing:.06em}
+.greeting-date span{font:9px/1.5 Arial,sans-serif;letter-spacing:.18em;text-align:left}
+.greeting-motto{font:italic 23px "Cormorant Garamond",serif;color:#987344;margin:14px 0 0}
+.couple{background-attachment:scroll}
+@media(max-width:600px){
+ .door-art{background-position:center center}
+ .ganapathi-image{background-position:center 50%}
+ .blessing-text{top:5%;left:4%;right:4%}
+ .ganapathi-softveil{background:linear-gradient(180deg,rgba(250,244,234,.94) 2%,rgba(250,244,234,.88) 26%,rgba(250,244,234,.02) 47%,rgba(58,38,29,.15) 100%)}
+ .ganapathi-invocation{font-size:clamp(18px,5vw,25px)}
+ .ganapathi-shloka{font-size:clamp(12px,3.3vw,16px);line-height:1.75}
+ .scroll-from-blessing{font-size:8px;padding:12px 15px;bottom:5%}
+}
+@media(prefers-reduced-motion:reduce){
+ .door-art,.ganapathi-screen,.ganapathi-image,.ganapathi-aura,.blessing-text,.scroll-from-blessing{animation:none;transition:none}
+ .open-intro{animation:none}
 }
 
-function revealGanapathi() {
-  if (doorOpened) return;
-  doorOpened = true;
-  intro.classList.add('door-opening');
-  createPetals(32);
-  window.setTimeout(() => {
-    intro.classList.add('ganesha-revealed');
-    window.setTimeout(() => {
-      blessingText.classList.add('show');
-      window.setTimeout(() => scrollButton.classList.add('show'), 2600);
-    }, 650);
-  }, 1050);
+/* Hinged-door illusion: split the supplied doorway artwork into two moving leaves. */
+.door-art:before,.door-art:after{
+ content:"";position:absolute;top:0;bottom:0;width:50%;
+ background-image:url("assets/door-opening.webp");background-repeat:no-repeat;background-size:200% 100%;
+ transition:transform 1.65s cubic-bezier(.2,.72,.15,1),filter 1.2s ease;
+ backface-visibility:hidden;
 }
+.door-art:before{left:0;background-position:left center;transform-origin:left center}
+.door-art:after{right:0;background-position:right center;transform-origin:right center}
+.intro.door-opening .door-art:before{transform:perspective(1000px) rotateY(-92deg);filter:brightness(1.5)}
+.intro.door-opening .door-art:after{transform:perspective(1000px) rotateY(92deg);filter:brightness(1.5)}
+.intro.door-opening .door-art{transform:scale(1.04);filter:brightness(1.15)}
 
-function enterInvitation() {
-  if (invitationEntered) return;
-  invitationEntered = true;
-  createPetals(76);
-  intro.classList.add('hidden');
-  window.setTimeout(() => {
-    intro.style.display = 'none';
-    document.getElementById('couple').scrollIntoView({ behavior: 'smooth' });
-  }, 950);
+
+/* VERSION 6 — supplied artwork sequence and unified cinematic transitions */
+:root{--ivory:#fbf2e3;--terracotta:#713b25;--gold:#c99a43;--espresso:#382317}
+body{background:#f8efdf url("assets/image-06-ivory-paper.webp") center top/100% auto repeat;color:var(--espresso)}
+.door-screen{background:#24150d}
+.door-art{
+  background-image:url("assets/image-02-palace-doors.webp");
+  background-position:center 53%;background-size:cover;
+  transform:none;overflow:hidden;
 }
-
-doorButton.addEventListener('click', revealGanapathi);
-scrollButton.addEventListener('click', enterInvitation);
-
-// Once the shloka and scroll cue are visible, a natural wheel or swipe also enters the invitation.
-let touchStartY = null;
-window.addEventListener('wheel', (event) => {
-  if (intro.classList.contains('ganesha-revealed') && scrollButton.classList.contains('show') && event.deltaY > 12) {
-    enterInvitation();
-  }
-}, { passive: true });
-window.addEventListener('touchstart', (event) => {
-  touchStartY = event.touches[0]?.clientY ?? null;
-}, { passive: true });
-window.addEventListener('touchend', (event) => {
-  if (touchStartY === null) return;
-  const touchEndY = event.changedTouches[0]?.clientY ?? touchStartY;
-  if (intro.classList.contains('ganesha-revealed') && scrollButton.classList.contains('show') && touchStartY - touchEndY > 35) {
-    enterInvitation();
-  }
-  touchStartY = null;
-}, { passive: true });
-skipButton.addEventListener('click', enterInvitation);
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal, [data-reveal]').forEach(el => observer.observe(el));
-
-const rsvp = document.getElementById('rsvpButton');
-const hostNumber = ''; // Add host WhatsApp number with country code, digits only, e.g. 91XXXXXXXXXX
-rsvp.addEventListener('click', (event) => {
-  if (!hostNumber) {
-    event.preventDefault();
-    alert('RSVP WhatsApp number is not configured yet. The family contact number will be added before publishing the final invitation.');
-    return;
-  }
-  const message = encodeURIComponent('Namaskara! I would like to RSVP for the wedding of Vijay Kumar D R and Pragathi.');
-  rsvp.href = `https://wa.me/${hostNumber}?text=${message}`;
-});
-
-document.getElementById('langToggle').addEventListener('click', () => {
-  alert('ಕನ್ನಡ ಆಶೀರ್ವಾದ ಮತ್ತು ಮಂತ್ರವನ್ನು ಆಹ್ವಾನದಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆ.');
-});
-
-
-// Calendar downloads. End times are practical placeholders; start times are confirmed.
-const weddingEvents = {
-  engagement: { title: 'Engagement - Vijay Kumar D R and Pragathi', start: '20261219T180000', end: '20261219T210000', place: 'Shankar Reddy Kalyana Mantapa, Lingasugur, Raichur, Karnataka, India' },
-  morning: { title: 'Morning Ceremony - Vijay Kumar and Pragathi', start: '20261220T094500', end: '20261220T110000', place: "Anugraha Nilaya, Groom's Home, Lingasugur, Karnataka, India" },
-  wedding: { title: 'Wedding Ceremony - Vijay Kumar D R and Pragathi', start: '20261220T120000', end: '20261220T140000', place: 'Shankar Reddy Kalyana Mantapa, Lingasugur, Raichur, Karnataka, India' }
-};
-function downloadCalendar(key) {
-  const e = weddingEvents[key];
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vijay Weds Pragathi//EN','BEGIN:VEVENT',`UID:${key}-vijay-pragathi-2026@invite`,`DTSTAMP:${stamp}`,`DTSTART:${e.start}`,`DTEND:${e.end}`,`SUMMARY:${e.title}`,`LOCATION:${e.place}`,'END:VEVENT','END:VCALENDAR'];
-  const blob = new Blob([lines.join('\\r\\n')], {type:'text/calendar;charset=utf-8'});
-  const url = URL.createObjectURL(blob); const a = document.createElement('a');
-  a.href = url; a.download = `vijay-pragathi-${key}-2026.ics`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+.door-art:before,.door-art:after{
+  content:"";position:absolute;top:0;bottom:0;width:50%;
+  background-image:url("assets/image-02-palace-doors.webp");
+  background-repeat:no-repeat;background-size:200% 100%;
+  transition:transform 2.25s cubic-bezier(.72,0,.2,1);
+  will-change:transform;
 }
-document.querySelectorAll('.calendar-btn').forEach(b => b.addEventListener('click', () => downloadCalendar(b.dataset.event)));
-document.getElementById('saveAll')?.addEventListener('click', () => { downloadCalendar('engagement'); setTimeout(() => downloadCalendar('morning'), 500); setTimeout(() => downloadCalendar('wedding'), 1000); });
+.door-art:before{left:0;background-position:left center;transform-origin:left center}
+.door-art:after{right:0;background-position:right center;transform-origin:right center}
+.intro.door-opening .door-art:before{transform:translateX(-102%)}
+.intro.door-opening .door-art:after{transform:translateX(102%)}
+.door-copy{z-index:4}
+.ganapathi-image{background-image:url("assets/image-08-ganesha.webp");background-position:center 48%;background-size:cover}
+.blessing-text{top:5%;left:4%;right:4%;padding:clamp(12px,3vw,28px);opacity:0;transform:translateY(22px) scale(.985)}
+.blessing-text.show{opacity:1;transform:translateY(0) scale(1)}
+.ganapathi-invocation{animation:mantraAppear 1.35s .2s both}
+.ganapathi-shloka{animation:mantraAppear 1.6s 1.35s both}
+.blessing-ornament{animation:mantraAppear 1.2s 2.6s both}
+@keyframes mantraAppear{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.couple{background:linear-gradient(180deg,rgba(251,242,227,.88),rgba(251,242,227,.95)),url("assets/image-06-ivory-paper.webp") center/cover}
+.temple-water-scene{
+ height:min(78vw,620px);min-height:390px;margin:-82px -22px 48px;
+ background:linear-gradient(180deg,rgba(48,26,14,.03),rgba(251,242,227,.08) 72%,rgba(251,242,227,.5)),url("assets/image-07-floral-frame.webp") center 40%/cover;
+ border-bottom:1px solid rgba(174,128,55,.45);box-shadow:0 16px 40px rgba(58,38,29,.16)
+}
+.person-card{background:linear-gradient(135deg,rgba(255,251,242,.94),rgba(246,231,207,.82)),url("assets/image-07-floral-frame.webp") center/cover;border:1px solid rgba(190,145,69,.45);box-shadow:0 18px 42px rgba(58,38,29,.10)}
+.celebrations{background:linear-gradient(180deg,rgba(250,242,226,.76),rgba(250,242,226,.92)),url("assets/image-06-ivory-paper.webp") center/cover}
+.banner-engagement{background-image:linear-gradient(120deg,rgba(54,28,18,.24),rgba(54,28,18,.36)),url("assets/image-03-wedding-mandap.webp");background-position:center 48%}
+.event-card{background:rgba(255,250,239,.78);backdrop-filter:blur(5px);box-shadow:0 18px 42px rgba(67,42,23,.12)}
+.wedding{background:linear-gradient(180deg,rgba(250,242,226,.78),rgba(250,242,226,.9)),url("assets/image-04-palace-courtyard.webp") center/cover}
+.banner-wedding{background-image:linear-gradient(120deg,rgba(54,28,18,.20),rgba(54,28,18,.28)),url("assets/image-03-wedding-mandap.webp");background-position:center 56%}
+.ceremony{background:rgba(255,249,237,.82);border:1px solid rgba(190,145,69,.45);box-shadow:0 12px 28px rgba(67,42,23,.09)}
+.rsvp{background:linear-gradient(180deg,rgba(46,25,18,.38),rgba(46,25,18,.78)),url("assets/image-05-royal-dinner.webp") center 58%/cover;color:#fff4df}
+.rsvp .chapter,.rsvp h2,.rsvp .rsvp-copy,.rsvp .closing{color:#fff4df}
+.rsvp .solid-button{background:var(--gold);border-color:var(--gold);color:#352116}
+.rsvp .outline-button{border-color:#e8c77f;color:#fff4df}
+.rsvp .closing .ornament{color:#e8c77f}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.person-card[data-reveal]{transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* v7: actual couple photographs, calendar and mobile portrait layout */
+.personal-gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 18px}
+.personal-gallery img{flex:0 0 78%;width:78%;height:390px;object-fit:cover;object-position:center;scroll-snap-align:center;border:7px solid #fffaf1;box-shadow:0 8px 24px rgba(58,38,29,.12)}
+.calendar-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto}
+.map-embed{max-width:760px;height:320px;margin:28px auto;border:1px solid var(--gold);padding:5px}
+.map-embed iframe{width:100%;height:100%;border:0}
+.calendar-btn{cursor:pointer}
+@media(max-width:700px){.hero{min-height:calc(100svh - 56px);padding:42px 14px}.personal-gallery img{height:min(112vw,430px);flex-basis:82%;width:82%}.map-embed{height:280px;margin:20px 8px}.calendar-actions{flex-direction:column;align-items:stretch;padding:0 10px}.calendar-actions>*{width:100%}.event-card .outline-button{margin:5px 3px}}
+
+.door-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;filter:brightness(.72) saturate(.88)}
+.door-art{background:transparent!important}
+.door-art:before,.door-art:after{background-image:url("assets/door-opening.webp")}
+@media(max-width:600px){.door-video{object-position:center center}}
