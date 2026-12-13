@@ -3,106 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6efe2">
-  <meta name="description" content="The wedding invitation of Vijay Kumar and Pragathi, 19–20 December 2026.">
-  <title>Vijay Weds Pragathi | Wedding Invitation</title>
-  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#FAF4EA">
+  <meta name="description" content="The wedding invitation of Vijay Kumar D R and Pragathi.">
+  <title>Vijay Kumar & Pragathi | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Kannada:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="topbar">
-    <a class="brand" href="#top" aria-label="Vijay and Pragathi home">V <span>&</span> P</a>
-    <nav aria-label="Main navigation">
-      <a href="#couple">The Couple</a><a href="#events">Celebrations</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a>
-    </nav>
-    <button class="language" id="languageToggle" type="button" aria-label="Switch language">ಕನ್ನಡ</button>
+  <div class="intro" id="intro" aria-label="Wedding invitation opening">
+    <section class="door-screen" id="doorScreen" aria-label="Palace entrance">
+      <video class="door-video" autoplay muted loop playsinline poster="assets/door-opening.webp" aria-hidden="true"><source src="assets/palace-door-opening.mp4" type="video/mp4"></video><div class="door-art" aria-hidden="true"></div>
+      <div class="door-vignette" aria-hidden="true"></div>
+      <div class="door-copy">
+        <p class="eyebrow">A CELEBRATION OF TWO FAMILIES</p>
+        <button class="open-intro" id="openIntro" type="button">TOUCH TO OPEN <span>✦</span></button>
+      </div>
+    </section>
+    <section class="ganapathi-screen" id="ganapathiScreen" aria-label="Lord Ganapathi blessing">
+      <div class="ganapathi-image" role="img" aria-label="Lord Ganapathi seated among flowers and lamps"></div>
+      <div class="ganapathi-softveil" aria-hidden="true"></div>
+      <div class="ganapathi-aura" aria-hidden="true"></div>
+      <div class="blessing-text" id="blessingText">
+        <p class="ganapathi-invocation">॥ ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ ॥</p>
+        <p class="ganapathi-shloka">ವಕ್ರತುಂಡ ಮಹಾಕಾಯ ಸೂರ್ಯಕೋಟಿ ಸಮಪ್ರಭ ।<br>ನಿರ್ವಿಘ್ನಂ ಕುರು ಮೇ ದೇವ ಸರ್ವಕಾರ್ಯೇಷು ಸರ್ವದಾ ॥</p>
+        <div class="blessing-ornament">❀ &nbsp; ॐ &nbsp; ❀</div>
+      </div>
+      <button class="scroll-from-blessing" id="scrollFromBlessing" type="button">SCROLL DOWN TO THE INVITATION <span>↓</span></button>
+      <button class="skip-intro" id="skipIntro" type="button">SKIP TO INVITATION</button>
+    </section>
+    <div class="intro-petal-layer" id="introPetals" aria-hidden="true"></div>
   </div>
 
+  <header class="site-header">
+    <a class="monogram" href="#top">V <i>&</i> P</a>
+    <nav aria-label="Main navigation">
+      <a href="#couple">THE COUPLE</a>
+      <a href="#celebrations">CELEBRATIONS</a>
+      <a href="#wedding">WEDDING</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+    <button class="lang-toggle" id="langToggle" type="button">ಕನ್ನಡ</button>
+  </header>
+
   <main id="top">
-    <section class="opening" id="opening" aria-label="Invitation opening">
-      <div class="opening-frame">
-        <div class="arch arch-left"></div><div class="arch arch-right"></div>
-        <div class="opening-copy">
-          <p class="eyebrow" data-en="A CELEBRATION OF TWO FAMILIES" data-kn="ಎರಡು ಕುಟುಂಬಗಳ ಸಂಭ್ರಮದ ಆಚರಣೆ">A CELEBRATION OF TWO FAMILIES</p>
-          <div class="lotus">✺</div>
-          <p class="opening-title">V <span>&</span> P</p>
-          <p class="opening-sub" data-en="A new chapter begins" data-kn="ಹೊಸ ಅಧ್ಯಾಯದ ಆರಂಭ">A new chapter begins</p>
-          <button class="open-button" id="openInvitation" type="button" data-en="OPEN THE INVITATION" data-kn="ಆಮಂತ್ರಣ ತೆರೆಯಿರಿ">OPEN THE INVITATION <span>✧</span></button>
+
+
+    <section class="couple paper-section reveal" id="couple">
+      <div class="temple-water-scene" aria-hidden="true"><span>✦</span></div>
+      <div class="section-heading greeting-heading">
+        <p class="chapter">WITH THE BLESSINGS OF LORD GANAPATHI & OUR ELDERS</p>
+        <h2>With joy in our hearts,<br><em>we invite you to celebrate</em></h2>
+        <div class="ornament">✦ ❀ ✦</div>
+        <p class="intro-text">The coming together of two families and the beginning of a beautiful journey</p>
+        <h1 class="greeting-couple-names"><span>Vijay Kumar D R</span><em>Weds</em><span>Pragathi</span></h1>
+        <p class="greeting-family-line">Son of Renuka &amp; Ramalingappa Devapur<br><span>and</span><br>Daughter of Uma Devi &amp; Yamanurappa Huligi</p>
+        <div class="greeting-date"><strong>19 — 20</strong><span>DECEMBER<br>2026</span></div>
+        <p class="greeting-motto">Different Roots, The Same Sky</p>
+      </div>
+      <article class="person-card" data-reveal>
+        <p class="person-label">THE BRIDE</p>
+        <h3>Pragathi</h3>
+        <p class="parents">Daughter of Uma Devi &amp; Yamanurappa Huligi</p>
+        <div class="photo-strip personal-gallery" aria-label="Pragathi photographs">
+          <img src="assets/bride-01.jpg" alt="Pragathi — portrait one"><img src="assets/bride-02.jpg" alt="Pragathi — portrait two"><img src="assets/bride-03.jpg" alt="Pragathi — portrait three">
         </div>
-      </div>
-      <p class="scroll-note" data-en="A story of two families · December 2026" data-kn="ಎರಡು ಕುಟುಂಬಗಳ ಕಥೆ · ಡಿಸೆಂಬರ್ 2026">A story of two families · December 2026</p>
+        <p class="swipe-hint">← SWIPE TO VIEW →</p>
+      </article>
+      <div class="couple-divider">♡</div>
+      <article class="person-card" data-reveal>
+        <p class="person-label">THE GROOM</p>
+        <h3>Vijay Kumar D R</h3>
+        <p class="parents">Son of Renuka &amp; Ramalingappa Devapur</p>
+        <div class="photo-strip personal-gallery" aria-label="Vijay Kumar photographs">
+          <img src="assets/groom-01.webp" alt="Vijay Kumar — portrait one"><img src="assets/groom-02.webp" alt="Vijay Kumar — portrait two"><img src="assets/groom-03.jpg" alt="Vijay Kumar — portrait three">
+        </div>
+        <p class="swipe-hint">← SWIPE TO VIEW →</p>
+      </article>
+      <div class="quote-mark">“</div>
+      <p class="quote">Different Roots, The Same Sky</p>
     </section>
 
-    <section class="hero reveal" id="couple">
-      <div class="hero-ornament">✦　❀　✦</div>
-      <p class="eyebrow" data-en="WITH THE BLESSINGS OF LORD GANAPATHI & OUR ELDERS" data-kn="ಶ್ರೀ ಗಣಪತಿ ಹಾಗೂ ಹಿರಿಯರ ಆಶೀರ್ವಾದದೊಂದಿಗೆ">WITH THE BLESSINGS OF LORD GANAPATHI & OUR ELDERS</p>
-      <h1 data-en="With joy in our hearts," data-kn="ನಮ್ಮ ಹೃದಯದ ಸಂತೋಷದೊಂದಿಗೆ,">With joy in our hearts,</h1>
-      <p class="script-line" data-en="we invite you to celebrate" data-kn="ನಮ್ಮ ಸಂತೋಷದಲ್ಲಿ ಭಾಗಿಯಾಗಲು ಆತ್ಮೀಯ ಆಹ್ವಾನ">we invite you to celebrate</p>
-      <div class="name-lockup">
-        <span class="name">Vijay Kumar D R</span><span class="ampersand">&</span><span class="name">Pragathi</span>
+    <section class="celebrations paper-section reveal" id="celebrations">
+      <div class="banner banner-engagement">
+        <p class="chapter">CHAPTER 02</p>
+        <h2>Celebrations</h2>
+        <p>Two hearts. One joyful beginning.</p>
       </div>
-      <p class="family-line" data-en="Son of Renuka & Ramalingappa Devapur · Daughter of Uma Devi & Yamanurappa Huligi" data-kn="ರೆಣುಕಾ ಮತ್ತು ರಾಮಲಿಂಗಪ್ಪ ದೇವಾಪುರ ಅವರ ಪುತ್ರ · ಉಮಾದೇವಿ ಮತ್ತು ಯಮನೂರಪ್ಪ ಹುಲಿಗಿ ಅವರ ಪುತ್ರಿ">Son of Renuka & Ramalingappa Devapur · Daughter of Uma Devi & Yamanurappa Huligi</p>
-      <div class="date-ribbon"><span>19</span><i>—</i><span>20</span><small>DECEMBER<br>2026</small></div>
-      <p class="blessing" data-en="Different roots, the same sky. Two families, one beautiful beginning." data-kn="ಬೇರೆ ಬೇರೆ ಬೇರುಗಳು, ಒಂದೇ ಆಕಾಶ. ಎರಡು ಕುಟುಂಬಗಳು, ಒಂದು ಸುಂದರ ಆರಂಭ.">Different roots, the same sky. Two families, one beautiful beginning.</p>
+      <div class="event-card">
+        <span class="event-number">01</span>
+        <p class="event-label">THE ENGAGEMENT</p>
+        <h3>A promise to forever</h3>
+        <div class="event-date">19 <small>DECEMBER</small> 2026</div>
+        <p class="event-time">6:00 PM</p>
+        <p class="event-place">Shankar Reddy Kalyana Mantappa<br>Lingasugur, Karnataka</p>
+        <a class="outline-button" href="https://maps.app.goo.gl/LTMGE9o6TKht1eYs6" target="_blank" rel="noopener">VIEW VENUE ON MAP ↗</a><button class="outline-button calendar-btn" data-event="engagement">SAVE THE DATE +</button>
+      </div>
     </section>
 
-    <section class="section reveal" id="events">
-      <div class="section-heading"><p class="eyebrow">19 — 20 DECEMBER 2026</p><h2 data-en="The Celebrations" data-kn="ಶುಭ ಸಮಾರಂಭಗಳು">The Celebrations</h2><p data-en="Two days filled with blessings, traditions and togetherness." data-kn="ಆಶೀರ್ವಾದ, ಸಂಪ್ರದಾಯ ಮತ್ತು ಆತ್ಮೀಯತೆಯಿಂದ ತುಂಬಿದ ಎರಡು ದಿನಗಳು.">Two days filled with blessings, traditions and togetherness.</p></div>
-      <div class="event-grid">
-        <article class="event-card">
-          <span class="event-index">01</span><p class="eyebrow" data-en="THE ENGAGEMENT" data-kn="ನಿಶ್ಚಿತಾರ್ಥ">THE ENGAGEMENT</p>
-          <h3 data-en="A promise to forever" data-kn="ಜೀವನಪರ್ಯಂತದ ಭರವಸೆ">A promise to forever</h3>
-          <div class="event-date">19 <small>DECEMBER</small> 2026</div>
-          <p class="event-time">6:00 PM</p>
-          <p class="event-place" data-en="Shankar Reddy Kalyana Mantapa, Lingasugur" data-kn="ಶಂಕರ ರೆಡ್ಡಿ ಕಲ್ಯಾಣ ಮಂಟಪ, ಲಿಂಗಸುಗೂರು">Shankar Reddy Kalyana Mantapa, Lingasugur</p>
+    <section class="wedding paper-section reveal" id="wedding">
+      <div class="banner banner-wedding">
+        <p class="chapter">CHAPTER 03</p>
+        <h2>The Wedding</h2>
+        <p>A sacred promise, a lifetime together.</p>
+      </div>
+      <div class="wedding-date">
+        <p class="eyebrow">SAVE THE DATE</p>
+        <h2>20 <span>December</span> 2026</h2>
+        <p class="kannada-mantra">ಮಾಂಗಲ್ಯಂ ತಂತುನಾನೇನ ಮಮ ಜೀವನ ಹೇತುನಾ ।<br>ಕಂಠೇ ಬಧ್ನಾಮಿ ಸುಭಗೇ ತ್ವಂ ಜೀವ ಶರದಃ ಶತಮ್ ॥</p>
+      </div>
+      <div class="ceremony-grid">
+        <article class="ceremony">
+          <div class="mini-icon">✧</div>
+          <p class="event-label">MORNING CEREMONY</p>
+          <h3>9:45 AM</h3>
+          <p>Anugraha Nilaya<br><small>Groom's Home</small></p>
+          <a class="map-link" href="https://maps.app.goo.gl/XZzZgrETkDsLZvEW6?g_st=aw" target="_blank" rel="noopener">DIRECTIONS ↗</a><button class="map-link calendar-btn" data-event="morning">ADD TO CALENDAR +</button>
         </article>
-        <article class="event-card featured">
-          <span class="event-index">02</span><p class="eyebrow" data-en="THE WEDDING" data-kn="ವಿವಾಹ ಮಹೋತ್ಸವ">THE WEDDING</p>
-          <h3 data-en="A sacred promise, a lifetime together" data-kn="ಪವಿತ್ರ ಬಂಧ, ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿ">A sacred promise, a lifetime together</h3>
-          <div class="event-date">20 <small>DECEMBER</small> 2026</div>
-          <p class="event-time">12:00 PM</p>
-          <p class="event-place" data-en="Shankar Reddy Kalyana Mantapa, Lingasugur, Raichur, Karnataka" data-kn="ಶಂಕರ ರೆಡ್ಡಿ ಕಲ್ಯಾಣ ಮಂಟಪ, ಲಿಂಗಸುಗೂರು, ರಾಯಚೂರು, ಕರ್ನಾಟಕ">Shankar Reddy Kalyana Mantapa, Lingasugur, Raichur, Karnataka</p>
+        <article class="ceremony">
+          <div class="mini-icon">❀</div>
+          <p class="event-label">WEDDING CEREMONY</p>
+          <h3>12:00 PM</h3>
+          <p>Shankar Reddy Kalyana Mantappa<br><small>Lingasugur, Karnataka</small></p>
+          <a class="map-link" href="https://maps.app.goo.gl/LTMGE9o6TKht1eYs6" target="_blank" rel="noopener">DIRECTIONS ↗</a><button class="map-link calendar-btn" data-event="wedding">ADD TO CALENDAR +</button>
         </article>
       </div>
-      <div class="morning-note">
-        <span class="mini-flower">✺</span>
-        <div><p class="eyebrow" data-en="MORNING CEREMONY" data-kn="ಬೆಳಗಿನ ಶಾಸ್ತ್ರ">MORNING CEREMONY</p><strong>9:45 AM</strong><p data-en="Anugraha Nilaya · Groom's Home" data-kn="ಅನುಗ್ರಹ ನಿಲಯ · ವರನ ಮನೆ">Anugraha Nilaya · Groom's Home</p></div>
+    </section>
+
+    <section class="rsvp paper-section reveal" id="rsvp">
+      <p class="chapter">CHAPTER 04</p>
+      <div class="botanical">❧</div>
+      <h2>Your presence<br><em>is our present</em></h2>
+      <p class="rsvp-copy">We would be honoured to have you with us as we begin this new chapter.</p>
+      <a class="solid-button" id="rsvpButton" href="#" target="_blank" rel="noopener">RSVP HERE →</a><div class="calendar-actions"><button class="solid-button" id="saveAll">SAVE ALL EVENTS TO CALENDAR ↓</button><a class="outline-button" href="https://www.google.com/maps?q=Shankar+Reddy+Kalyana+Mantapa,+Lingasugur,+Raichur,+Karnataka&output=embed" target="_blank" rel="noopener">OPEN VENUE MAP ↗</a></div>
+      <div class="map-embed"><iframe title="Wedding venue map" loading="lazy" src="https://www.google.com/maps?q=Shankar%20Reddy%20Kalyana%20Mantapa%2C%20Lingasugur%2C%20Raichur%2C%20Karnataka&output=embed"></iframe></div><div class="map-buttons">
+        <a class="outline-button" href="https://maps.app.goo.gl/LTMGE9o6TKht1eYs6" target="_blank" rel="noopener">ENGAGEMENT VENUE ↗</a>
+        <a class="outline-button" href="https://maps.app.goo.gl/XZzZgrETkDsLZvEW6?g_st=aw" target="_blank" rel="noopener">GROOM'S HOME ↗</a>
       </div>
-    </section>
-
-    <section class="venue-section reveal" id="venue">
-      <p class="eyebrow" data-en="WE WOULD BE HONOURED BY YOUR PRESENCE" data-kn="ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯಿಂದ ನಮ್ಮ ಸಂತೋಷ ಹೆಚ್ಚುತ್ತದೆ">WE WOULD BE HONOURED BY YOUR PRESENCE</p>
-      <h2 data-en="Come celebrate with us" data-kn="ನಮ್ಮೊಂದಿಗೆ ಸಂಭ್ರಮಿಸಿ">Come celebrate with us</h2>
-      <p class="venue-name">Shankar Reddy Kalyana Mantapa</p>
-      <p>Lingasugur, Raichur, Karnataka, India</p>
-      <a class="outline-button" href="https://www.google.com/maps/search/?api=1&query=Shankar+Reddy+Kalyana+Mantapa+Lingasugur+Raichur+Karnataka" target="_blank" rel="noopener">OPEN DIRECTIONS ↗</a>
-    </section>
-
-    <section class="rsvp-section reveal" id="rsvp">
-      <div class="rsvp-card">
-        <p class="eyebrow" data-en="CHAPTER 04" data-kn="ಅಧ್ಯಾಯ 04">CHAPTER 04</p>
-        <div class="lotus">✺</div>
-        <h2 data-en="Your presence is our present" data-kn="ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ ನಮಗೆ ಉಡುಗೊರೆ">Your presence is our present</h2>
-        <p data-en="We would be honoured to have you with us as we begin this new chapter." data-kn="ನಮ್ಮ ಜೀವನದ ಹೊಸ ಅಧ್ಯಾಯದ ಆರಂಭದಲ್ಲಿ ನಿಮ್ಮ ಉಪಸ್ಥಿತಿ ನಮಗೆ ಗೌರವದ ಸಂಗತಿ.">We would be honoured to have you with us as we begin this new chapter.</p>
-        <form id="rsvpForm">
-          <label for="guestName" data-en="Your name" data-kn="ನಿಮ್ಮ ಹೆಸರು">Your name</label>
-          <input id="guestName" name="guestName" autocomplete="name" required placeholder="Enter your name">
-          <label for="guestCount" data-en="Guests attending" data-kn="ಬರುವ ಅತಿಥಿಗಳ ಸಂಖ್ಯೆ">Guests attending</label>
-          <select id="guestCount" name="guestCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5+">5+</option></select>
-          <label for="attendance" data-en="Will you join us?" data-kn="ನೀವು ಆಗಮಿಸುತ್ತೀರಾ?">Will you join us?</label>
-          <select id="attendance" name="attendance"><option value="Joyfully accept">Joyfully accept</option><option value="Regretfully unable to attend">Unable to attend</option></select>
-          <button class="solid-button" type="submit" data-en="CONFIRM VIA WHATSAPP" data-kn="ವಾಟ್ಸಾಪ್ ಮೂಲಕ ಖಚಿತಪಡಿಸಿ">CONFIRM VIA WHATSAPP</button>
-        </form>
-        <p class="small-note">RSVP opens WhatsApp. No guest data is stored on this website.</p>
+      <div class="closing">
+        <div class="ornament">✦ ❀ ✦</div>
+        <p>With love and gratitude</p>
+        <h2>Vijay Kumar <i>&</i> Pragathi</h2>
+        <p class="closing-date">19 — 20 DECEMBER 2026</p>
       </div>
     </section>
   </main>
-
-  <footer><div class="footer-mark">V <span>&</span> P</div><p data-en="With love and gratitude" data-kn="ಪ್ರೀತಿ ಮತ್ತು ಕೃತಜ್ಞತೆಯೊಂದಿಗೆ">With love and gratitude</p><p>Vijay Kumar & Pragathi · 19–20 December 2026</p></footer>
-  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+  <footer>MADE WITH LOVE · 2026</footer>
   <script src="script.js"></script>
 </body>
 </html>
